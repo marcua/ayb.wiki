@@ -9,9 +9,9 @@ This `database_url` assumes you've created a `postgres_user` with password `test
 ```bash
 $ sudo -u postgres createuser -P postgres_user  # Enter password `test`
 $ sudo -u postgres psql -c "alter user postgres_user createdb;"
+$ sudo -u postgres psql -c "GRANT CREATE ON DATABASE test_db to postgres_user;"
 # Edit /etc/postgresql/14/main/pg_hba.conf to have an entry like:
 # local   all             all                                     scram-sha-256
 $ service postgresql restart
 $ createdb -U postgres_user -W test_db
-$ sudo -u postgres psql -d test_db -c "CREATE EXTENSION IF NOT EXISTS citext;"
 ```
